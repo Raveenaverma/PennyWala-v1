@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800;900&family=DM+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --fuchsia: #f037a5;
+  --citric: #CCFF00;
+  --bg: #080808;
+  --card: #111111;
+  --card2: #161616;
+  --border: rgba(255,255,255,0.08);
+  --text: #ffffff;
+  --muted: rgba(255,255,255,0.35);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+.main-content {
+  flex: 1;
+  padding: 60px;
+  margin-left: 260px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  min-height: 100vh;
+  width: calc(100vw - 260px);
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.main-content.collapsed {
+  margin-left: 80px;
+  width: calc(100vw - 80px);
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  padding: 32px;
+  font-weight: 600;
+  width: 100%;
+}
+
+.input {
+  background: var(--card2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  color: white;
+  width: 100%;
+  font-size: 15px;
+  outline: none;
+}
+
+.input:focus { border-color: var(--fuchsia); }
+
+.btn-primary {
+  background: var(--fuchsia);
+  color: white;
+  border-radius: 18px;
+  padding: 18px;
+  width: 100%;
+  font-weight: 800;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  padding: 12px 0;
+  z-index: 1000;
+  display: none;
+  justify-content: space-around;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .desktop-sidebar { display: none !important; }
+  .bottom-nav { display: flex; }
+  .main-content {
+    margin-left: 0 !important;
+    width: 100vw !important;
+    padding: 24px 20px 100px 20px !important;
+  }
+}
