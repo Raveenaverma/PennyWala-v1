@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import Sidebar from './components/Sidebar'
+import Sidebar from './components/SideBar'
 import BottomNav from './components/BottomNav'
 import Dashboard from './pages/Dashboard'
 import ExpensesPage from './pages/ExpensesPage'
